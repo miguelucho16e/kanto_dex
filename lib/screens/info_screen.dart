@@ -7,34 +7,35 @@ class InfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Desarrolladores y App')),
+      appBar: AppBar(title: const Text('Desarrolladores')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Equipo de Desarrollo',
+              'EQUIPO',
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.secondaryYellow,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             const _DeveloperCard(
               name: 'Miguel Agelvis',
               idNumber: '32475420',
               role: 'Estudiante de Ingeniería',
-              avatarColor: AppTheme.primaryRed,
+              accentColor: AppTheme.primaryRed,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             const _DeveloperCard(
               name: 'David Gonzalez',
               idNumber: '31455753',
               role: 'Estudiante de Ingeniería',
-              avatarColor: AppTheme.accentTeal,
+              accentColor: AppTheme.accentTeal,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
@@ -46,18 +47,19 @@ class InfoScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Acerca de KantoDex',
+                    'ACERCA DE KANTODEX',
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.secondaryYellow,
                     ),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Aplicación móvil desarrollada en Flutter conectada a PokéAPI '
-                    'para consultar Pokémon, tipos y estadísticas base con una '
-                    'interfaz limpia y directa.',
+                    'Aplicación móvil en Flutter conectada a PokéAPI para '
+                    'consultar Pokémon, tipos y estadísticas base con una '
+                    'interfaz minimalista.',
+                    style: TextStyle(color: AppTheme.lightText),
                   ),
                 ],
               ),
@@ -73,20 +75,20 @@ class _DeveloperCard extends StatelessWidget {
   final String name;
   final String idNumber;
   final String role;
-  final Color avatarColor;
+  final Color accentColor;
 
   const _DeveloperCard({
     required this.name,
     required this.idNumber,
     required this.role,
-    required this.avatarColor,
+    required this.accentColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.darkSurface,
         borderRadius: BorderRadius.circular(14),
@@ -94,12 +96,11 @@ class _DeveloperCard extends StatelessWidget {
       child: Row(
         children: [
           CircleAvatar(
-            radius: 34,
-            backgroundColor: avatarColor,
-
-            child: const Icon(Icons.person, size: 34, color: Colors.white),
+            radius: 28,
+            backgroundColor: accentColor,
+            child: const Icon(Icons.person, size: 28, color: Colors.white),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,23 +108,27 @@ class _DeveloperCard extends StatelessWidget {
                 Text(
                   name,
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.lightText,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   'C.I.: $idNumber',
                   style: const TextStyle(
-                    color: AppTheme.secondaryYellow,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
+                    color: AppTheme.secondaryYellow,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   role,
-                  style: const TextStyle(color: Colors.white70),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Colors.white70,
+                  ),
                 ),
               ],
             ),

@@ -1,17 +1,19 @@
-# kanto_dex
+# KantoDex
 
-A new Flutter project.
+Aplicación móvil desarrollada en **Flutter** conectada a **PokéAPI** para consultar Pokémon de la región de Kanto con una interfaz oscura y minimalista.
 
-## Getting Started
+Puede descargar e nstalar la versión compilada para Android desde Google Drive:
+**[Descargar KantoDex (.apk)]([PEGA_AQUI_TU_ENLACE_DE_GOOGLE_DRIVE])**
 
-This project is a starting point for a Flutter application.
+- **Inicio y búsqueda (`HomeScreen`):** Listado de Pokémon obtenidos desde PokéAPI con búsqueda por nombre o número de Pokédex (`#ID`).
+- **Detalle (`DetailsScreen`):** Visualización de imagen oficial, tipos, medidas y estadísticas base.
+- **Tipos (`TypesScreen`):** Exploración de los tipos elementales de Kanto.
+- **Desarrolladores (`InfoScreen`):** Información de los integrantes del equipo con `CircleAvatar()`.
 
-A few resources to get you started if this is your first Flutter project:
+- **Miguel Agelvis** — C.I.: 32475420 
+- **David Gonzalez** — C.I.: 31455753 
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Flutter** y **Dart**
+- **Provider** (gestión de estado)
+- **HTTP** (peticiones a la API)
+- **PokéAPI:** `https://pokeapi.co/`
