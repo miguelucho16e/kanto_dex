@@ -27,19 +27,33 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'KantoDex',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Row(
+          children: const [
+            Text(
+              'Kanto',
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppTheme.lightText,
+              ),
+            ),
+            Text(
+              'DEX',
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppTheme.primaryRed,
+              ),
+            ),
+          ],
         ),
         actions: [
           IconButton(
             tooltip: 'Tipos de Kanto',
-            icon: const Icon(Icons.category),
+            icon: const Icon(Icons.grid_view_rounded, color: AppTheme.lightText),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.types),
           ),
           IconButton(
-            tooltip: 'Desarrollador',
-            icon: const Icon(Icons.person),
+            tooltip: 'Desarrolladores',
+            icon: const Icon(Icons.person_outline, color: AppTheme.secondaryYellow),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.info),
           ),
         ],
@@ -47,18 +61,24 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: TextField(
               onChanged: provider.updateSearch,
               style: const TextStyle(color: AppTheme.lightText),
               decoration: InputDecoration(
                 hintText: 'Buscar por nombre o #ID...',
-                prefixIcon: const Icon(Icons.search, color: AppTheme.secondaryYellow),
+                hintStyle: const TextStyle(color: AppTheme.mutedText, fontSize: 14),
+                prefixIcon: const Icon(Icons.search, color: AppTheme.mutedText),
                 filled: true,
                 fillColor: AppTheme.darkSurface,
-                border: OutlineInputBorder(
+                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+                  borderSide: const BorderSide(color: AppTheme.borderSubtle),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppTheme.primaryRed),
                 ),
               ),
             ),
@@ -70,32 +90,52 @@ class _HomeScreenState extends State<HomeScreen> {
                   )
                 : provider.error != null
                     ? Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(provider.error!),
-                            const SizedBox(height: 10),
-                            ElevatedButton(
-                              onPressed: () => provider.fetchKantoPokemons(limit: 30),
-                              child: const Text('Reintentar'),
-                            ),
-                          ],
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                provider.error!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: AppTheme.mutedText),
+                              ),
+                              const SizedBox(height: 12),
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppTheme.primaryRed,
+                                  foregroundColor: AppTheme.lightText,
+                                ),
+                                onPressed: () =>
+                                    provider.fetchKantoPokemons(limit: 30),
+                                child: const Text('Reintentar'),
+                              ),
+                            ],
+                          ),
                         ),
                       )
-                    : ListView.builder(
-                        itemCount: provider.pokemons.length,
-                        itemBuilder: (context, index) {
-                          final pokemon = provider.pokemons[index];
-                          return PokemonCard(
-                            pokemon: pokemon,
-                            onTap: () => Navigator.pushNamed(
-                              context,
-                              AppRoutes.details,
-                              arguments: pokemon,
+                    : provider.pokemons.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'No se encontraron Pokémon',
+                              style: TextStyle(color: AppTheme.mutedText),
                             ),
-                          );
-                        },
-                      ),
+                          )
+                        : ListView.builder(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            itemCount: provider.pokemons.length,
+                            itemBuilder: (context, index) {
+                              final pokemon = provider.pokemons[index];
+                              return PokemonCard(
+                                pokemon: pokemon,
+                                onTap: () => Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.details,
+                                  arguments: pokemon,
+                                ),
+                              );
+                            },
+                          ),
           ),
         ],
       ),
