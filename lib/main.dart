@@ -16,7 +16,7 @@ class KantoDexApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => PokemonProvider(),
       child: MaterialApp(
-        title: 'KantoDex',
+        title: 'KantoDEX',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.theme,
         initialRoute: AppRoutes.home,
